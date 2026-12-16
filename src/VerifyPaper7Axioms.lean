@@ -1,0 +1,167 @@
+import RootTail
+import TriUniform
+import RootCriterion
+import Paper7PartICop
+import OddProgressions
+import Paper7VaughanMu
+import Paper7MirskyLaw
+import Paper7PresievedKernel
+import Paper7BilateralComposite
+import Paper7ShortInterval
+import Paper7FullSiegelWalfisz
+import Paper7FullDavenport
+import Paper7KernelContinuum
+import Paper7BilateralProgression
+import Paper7BilateralPeel
+import Paper7BilateralUnconditional
+import Paper7ShortIntervalTails
+import Paper7ShortExpSum
+
+/- Complete joint axiom audit for Paper 7 (Lean 4.15.0, Mathlib 4.15.0):
+   verifies that every baseline and post-handoff theorem for Paper 7 depends only on
+   standard ZFC Lean axioms {propext, Classical.choice, Quot.sound}. -/
+open GoldbachZfcReduction
+
+-- 1. Theorem 1.1 & Theorem 1.2 (Baseline + RootCriterion + Paper7PartICop)
+#print axioms Paper7PartI.theorem11i
+#print axioms RootExpand.identity
+#print axioms RootTail.error
+#print axioms TriUniform.from_deficit
+#print axioms RootMaxCorr.maxCorr_vanish
+#print axioms RootMaxCorr.small_le
+#print axioms RootLcmMoment.lcm_inv_sq_sum_le
+#print axioms RootLcmMoment.rSq_second_moment
+#print axioms RootCauchy.prefix_cauchy
+#print axioms RootCauchy.splitLines_cauchy
+#print axioms RootCriterion.cubic_from_corrSum
+#print axioms RootCriterion.moving_from_unifCorrSum
+#print axioms RootCriterion.uniform_from_unifCorrSum
+#print axioms Paper7PartICop.coprime_static_deviation
+#print axioms Paper7PartICop.coprime_moving_deviation
+#print axioms Paper7PartICop.endpoint_of_oneSidedCoprime
+#print axioms Paper7PartICop.endpoint_of_oneSidedMovingCoprime
+#print axioms Paper7PartICop.theorem13i_unconditional
+
+-- 2. Unconditional Siegel-Walfisz, Bombieri-Vinogradov & Davenport Mobius Cancellation
+#print axioms OddProgressions.odd_primitive_quadratic_squarefree
+#print axioms OddProgressions.odd_siegel_walfisz
+#print axioms OddProgressions.odd_family_bv
+#print axioms OddProgressions.unconditional_progressions
+#print axioms Paper7FullSiegelWalfisz.full_siegel_lower
+#print axioms Paper7FullSiegelWalfisz.unconditional_siegel_walfisz
+#print axioms Paper7FullSiegelWalfisz.unconditional_full_bv
+#print axioms Paper7FullSiegelWalfisz.primitive_mobius_siegel_walfisz
+#print axioms Paper7FullSiegelWalfisz.all_char_mobius_siegel_walfisz
+#print axioms Paper7FullSiegelWalfisz.all_char_mobius_prefix_sw
+#print axioms Paper7FullDavenport.dirichlet_approx
+#print axioms Paper7FullDavenport.vinogradov_linear
+#print axioms Paper7FullDavenport.rational_mobius_sum_bound
+#print axioms Paper7FullDavenport.minor_typeI_bound
+#print axioms Paper7FullDavenport.minor_typeII_bound
+#print axioms Paper7FullDavenport.unconditional_davenport
+#print axioms Paper7FullDavenport.unconditional_mobius_logarithmic
+#print axioms Paper7FullDavenport.unconditional_prefix_mobius
+#print axioms Paper7FullDavenport.unconditional_dyadic_S21_variance
+#print axioms Paper7FullDavenport.unconditional_power_collar_almost_all
+#print axioms Paper7FullDavenport.unconditional_shift_spectrum
+
+-- 3. Theorem 1.3(i)-(iii) (Mirsky Divergence Law & Vaughan Type-I Self-Annihilation)
+#print axioms Paper7VaughanMu.vaughan_mu_identity
+#print axioms Paper7VaughanMu.S2_one_split
+#print axioms Paper7VaughanMu.gammaUV_main_identity
+#print axioms Paper7VaughanMu.vaughan_typeI_annihilation
+#print axioms Paper7VaughanMu.theorem13iii_unconditional
+#print axioms Paper7MirskyLaw.artinConst_eq_tsum
+#print axioms Paper7MirskyLaw.artinConst_lower
+#print axioms Paper7MirskyLaw.mirskyConst_eq_tsum
+#print axioms Paper7MirskyLaw.mirsky_asymptotic
+#print axioms Paper7MirskyLaw.noncoprime_stat_bound
+#print axioms Paper7MirskyLaw.coprime_odd_unsigned_theta
+#print axioms Paper7MirskyLaw.theorem13_complete_unconditional
+
+-- 4. Theorem 1.4(i)-(vii) (Pre-Sieved Kernel, Continuum Limits & Unconditional Bilateral Closure)
+#print axioms Paper7PresievedKernel.plain_uniform_any_eta
+#print axioms Paper7PresievedKernel.presieve_rough_eq_one
+#print axioms Paper7PresievedKernel.higher_zero_annihilation
+#print axioms Paper7PresievedKernel.theorem14ii_S1_unconditional
+#print axioms Paper7PresievedKernel.theorem14iii_finite_mass
+#print axioms Paper7PresievedKernel.theorem14iii_gzero_lower
+#print axioms Paper7PresievedKernel.K_UVY_prime
+#print axioms Paper7PresievedKernel.K_UVY_semiprime
+#print axioms Paper7PresievedKernel.presieved_typeI_annihilation
+#print axioms Paper7PresievedKernel.composite_only_RX_unconditional
+#print axioms Paper7BilateralComposite.K_UVY_rough_semiprime_neg
+#print axioms Paper7BilateralComposite.K_UVY_bilateral_rough_semiprime_pos
+#print axioms Paper7BilateralComposite.K_UVY_ultra_skew_semiprime
+#print axioms Paper7BilateralComposite.squareful_K_UVY_unconditional
+#print axioms Paper7BilateralComposite.squarefree_coprime_composite_RX_unconditional
+#print axioms Paper7BilateralComposite.projective_gram_diagonal_X78_zfc
+#print axioms Paper7BilateralComposite.cross_ratio_phase_hasDerivAt
+#print axioms Paper7BilateralComposite.continuous_heisenberg_uncertainty_strict
+#print axioms Paper7BilateralComposite.bilateral_degree_equalization_convexity
+#print axioms Paper7BilateralComposite.theorem14v_bilateral_typeII_reduction
+#print axioms Paper7BilateralComposite.theorem14vii_bilateral_pure_composite_RX
+#print axioms Paper7KernelContinuum.K_UVY_eq_K_UV
+#print axioms Paper7KernelContinuum.K_UVY_universal_zero_cone
+#print axioms Paper7KernelContinuum.K_UVY_roughness_free_skew_dichotomy
+#print axioms Paper7KernelContinuum.K_UVY_polynomial_super_zero_cone
+#print axioms Paper7KernelContinuum.K_UVY_power_profile_super_zero_cone
+#print axioms Paper7KernelContinuum.K_UVY_power_profile_super_zero_cone_sharp
+#print axioms Paper7KernelContinuum.K_UVY_u_rough_split
+#print axioms Paper7KernelContinuum.K_UVY_rough_triprime_dichotomy
+#print axioms Paper7KernelContinuum.K_UVY_two_super_Y_triprime_neg
+#print axioms Paper7KernelContinuum.presieve_sos_rank_barrier
+#print axioms Paper7KernelContinuum.crt_dual_phase_split
+#print axioms Paper7KernelContinuum.continuum_semiprime_quarter_mass_integral
+#print axioms Paper7KernelContinuum.continuum_rough_semiprime_neg_mass_integral
+#print axioms Paper7KernelContinuum.sub_presieve_decoupled_skew_integral
+#print axioms Paper7KernelContinuum.continuum_zero_limit_M2_and_collision_product
+#print axioms Paper7KernelContinuum.ordinary_log_asymptotic
+#print axioms Paper7KernelContinuum.plainInv_uniform_any_eta
+#print axioms Paper7KernelContinuum.radical_lcm_mobius_sum
+#print axioms Paper7KernelContinuum.H1_inv_sum_approx
+#print axioms Paper7KernelContinuum.logInv_uniform_any_eta
+#print axioms Paper7BilateralUnconditional.per_modulus_composite_K_UVY_bound
+#print axioms Paper7BilateralUnconditional.aggregate_sieved_K_UVY_progressions
+#print axioms Paper7BilateralUnconditional.bilateral_typeI_premise_unconditional
+#print axioms Paper7BilateralUnconditional.theorem14v_bilateral_typeII_RX_unconditional
+#print axioms Paper7BilateralUnconditional.bilateral_left_peel_premise_unconditional
+#print axioms Paper7BilateralUnconditional.theorem14vii_bilateral_pure_composite_RX_unconditional
+#print axioms Paper7BilateralUnconditional.prime_fiber_divisibility_jump_unconditional
+
+-- 5. Theorem 1.5(i)-(iii) (Sub-Dyadic Short Intervals, Block-Coin Barrier, Young L^{4/3}->L^2 & Full-Circle Exp-Sum Cancellation)
+#print axioms Paper7ShortInterval.short_interval_block_partition_formula
+#print axioms Paper7ShortInterval.short_interval_S21_variance_from_fejer
+#print axioms Paper7ShortInterval.short_interval_simultaneous_almost_all
+#print axioms Paper7ShortInterval.pell_theta_star_enclosure
+#print axioms Paper7ShortInterval.uniform_odd_presieved_S1_dyadic
+#print axioms Paper7ShortInterval.z_rough_parseval_energy_saving
+#print axioms Paper7ShortInterval.z_rough_presieved_K_UVY_energy_saving
+#print axioms Paper7ShortInterval.r1_shifted_mobius_short_interval_decoherence
+#print axioms Paper7ShortInterval.dyadic_dubner_implies_laplace_twin_chowla
+#print axioms Paper7ShortIntervalTails.unconditional_subdyadic_fejer_supremum
+#print axioms Paper7ShortIntervalTails.unconditional_subdyadic_S21_short_variance
+#print axioms Paper7ShortIntervalTails.block_coin_prime_deletion_existence
+#print axioms Paper7ShortIntervalTails.periodic_tube_double_integral_eq
+#print axioms Paper7ShortIntervalTails.minor_arc_tube_quadratic_floor
+#print axioms Paper7ShortIntervalTails.four_dirichletCharacter_orthogonality
+#print axioms Paper7ShortIntervalTails.finite_group_young_l43_l43_to_l2
+#print axioms Paper7ShortIntervalTails.shell_fluctuation_fourth_moment_young_bound
+#print axioms Paper7ShortIntervalTails.crt_progression_div_count_approx
+#print axioms Paper7ShortIntervalTails.presieve_sqfree_mul_eq
+#print axioms Paper7ShortIntervalTails.low_sqfree_mul_split
+#print axioms Paper7ShortIntervalTails.muTypeI_sqfree_mul_split
+#print axioms Paper7ShortIntervalTails.reduced_class_sieved_low_approx
+#print axioms Paper7ShortIntervalTails.reduced_class_sieved_moebius_bound
+#print axioms Paper7ShortIntervalTails.reduced_class_sieved_muTypeI_bound
+#print axioms Paper7ShortIntervalTails.minor_dyadic_divisor_phase_bound
+#print axioms Paper7ShortIntervalTails.minor_typeII_vonMangoldt_Icc_bound
+#print axioms Paper7ShortExpSum.divisor_sum_phase_exchange
+#print axioms Paper7ShortExpSum.fiber_high_sqfactor_tail_complex
+#print axioms Paper7ShortExpSum.minor_vonMangoldt_Icc_bound
+#print axioms Paper7ShortExpSum.odd_sieved_divisor_representation
+#print axioms Paper7ShortExpSum.presieved_typeI_rest_abs_le
+#print axioms Paper7ShortExpSum.major_rational_odd_presieved_ioc_bound
+#print axioms Paper7ShortExpSum.minor_typeI_sqrt_le_scale
+#print axioms Paper7ShortExpSum.unconditional_odd_presieved_composite_exp_sum_bound
+#print axioms Paper7ShortExpSum.unconditional_odd_presieved_strict_composite_exp_sum_bound
