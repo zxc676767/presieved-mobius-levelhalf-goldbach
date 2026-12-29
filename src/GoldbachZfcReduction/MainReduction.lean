@@ -1,10 +1,12 @@
 /-
-Module 5: Top-Level 100% ZFC Conditional Reduction Theorems for Binary Goldbach
-Deduces both `0 < goldbachPrimeCount (2 * N)` and the literal `Mathlib` binary Goldbach statement
+Conditional ZFC Reduction Theorems for Binary Goldbach under Explicit Sieve and Open One-Sided
+`(Omega = 2, 3)` Hypotheses.
+Deduces both `0 < goldbachPrimeCount (2 * N)` and the `Mathlib` prime-sum conclusion
 `∃ N_star : Nat, ∀ N ≥ N_star, ∃ p1 p2 : Nat, Nat.Prime p1 ∧ Nat.Prime p2 ∧ p1 + p2 = 2 * N`
-from the atomic ZFC sieve bounds (`ZfcAtomicSieveBoundsAtOneSixth`) and any one-sided
-`(Omega = 2, 3)` upper bound with pure numerical constant `K23 ≤ 10394 / 10000` (or `K23 ≤ 1`)
-with zero GRH, zero `native_decide`, and zero even-depth Type-II lower bound (`Paper 4` Theorem 1.2(3)(b)).
+conditionally from the explicit classical sieve interface (`ZfcAtomicSieveBoundsAtOneSixth`)
+together with the open one-sided `(Omega = 2, 3)` upper-bound hypothesis
+(`OneSidedOmega23UpperBound K23`) for `K23 ≤ 10394 / 10000` (or `K23 ≤ 1`),
+with zero `native_decide` and zero even-depth Type-II lower-bound assumption.
 -/
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
@@ -77,10 +79,11 @@ theorem zfc_goldbach_large_even_of_one_sided_omega23
     linarith
   linarith
 
-/-- End-to-End De-Axiomatized ZFC Reduction to Literal `Mathlib` Binary Goldbach (`Nat.Prime`):
-    From the atomic classical ZFC sieve bounds (`ZfcAtomicSieveBoundsAtOneSixth`) and any
-    one-sided `(Omega = 2, 3)` upper bound with `K23 < k23RatCert 8 64`, every sufficiently large
-    even integer `2 * N` is literally the sum of two `Mathlib` primes `p1 + p2 = 2 * N`. -/
+/-- Conditional ZFC Reduction to `Mathlib` Prime-Pair Existence (`Nat.Prime`):
+    Assuming the classical sieve interface (`ZfcAtomicSieveBoundsAtOneSixth`) and the open
+    one-sided `(Omega = 2, 3)` upper-bound hypothesis (`OneSidedOmega23UpperBound K23`) with
+    `K23 < k23RatCert 8 64`, every sufficiently large even integer `2 * N` is the sum of two
+    `Mathlib` primes `p1 + p2 = 2 * N`. -/
 theorem zfc_binary_goldbach_large_even_of_atomic_sieves_and_omega23
     (hatom : ZfcAtomicSieveBoundsAtOneSixth)
     {K23 : Real}
@@ -95,9 +98,9 @@ theorem zfc_binary_goldbach_large_even_of_atomic_sieves_and_omega23
   intro N hN
   exact exists_goldbach_prime_pair_of_card_pos (hcount N hN)
 
-/-- Pure-Constant (`1.0394`) Literal `Mathlib` Binary Goldbach Reduction Theorem:
-    Requires zero external evaluation of `k23RatCert 8 64`; any one-sided `(Omega = 2, 3)`
-    upper bound with `K23 ≤ 10394 / 10000` suffices unconditionally in ZFC. -/
+/-- Conditional `K23 ≤ 10394 / 10000` Binary Goldbach Reduction Theorem:
+    Assuming `ZfcAtomicSieveBoundsAtOneSixth` and `OneSidedOmega23UpperBound K23` with
+    `K23 ≤ 10394 / 10000`, every sufficiently large even `2 * N` is a sum of two primes. -/
 theorem zfc_binary_goldbach_large_even_of_K23_le_10394_div_10000
     (hatom : ZfcAtomicSieveBoundsAtOneSixth)
     {K23 : Real}
@@ -112,9 +115,9 @@ theorem zfc_binary_goldbach_large_even_of_K23_le_10394_div_10000
     linarith
   exact zfc_binary_goldbach_large_even_of_atomic_sieves_and_omega23 hatom hK' hub
 
-/-- Asymptotic-Multiplier (`K23 = 1`) Literal `Mathlib` Binary Goldbach Corollary:
-    An asymptotic upper bound `OneSidedOmega23UpperBound 1` (with `+3.94%` spare room)
-    implies binary Goldbach for all sufficiently large even integers `2 * N`. -/
+/-- Conditional Asymptotic-Multiplier (`K23 = 1`) Binary Goldbach Reduction Corollary:
+    Assuming `ZfcAtomicSieveBoundsAtOneSixth` and `OneSidedOmega23UpperBound 1`,
+    binary Goldbach holds for all sufficiently large even integers `2 * N`. -/
 theorem zfc_binary_goldbach_large_even_of_asymptotic_omega23_ub
     (hatom : ZfcAtomicSieveBoundsAtOneSixth)
     (hub : OneSidedOmega23UpperBound 1) :
@@ -129,8 +132,9 @@ def OneSidedOmega23UpperBoundAt (M3 : Nat) (K23 : Real) : Prop :=
     omega23GoldbachCount (2 * N) ≤
       (K23 * ((c2RatUpper + c3RatUpper M3 : Rat) : Real) + eps) * hlPrimeScale (2 * N)
 
-/-- Grid-Parametric End-to-End De-Axiomatized ZFC Reduction to Literal `Mathlib` Binary Goldbach:
-    Works at any resolution `(M, M3)` whenever `K23 < k23RatCert M M3`. -/
+/-- Grid-Parametric Conditional ZFC Reduction to `Mathlib` Prime-Pair Existence:
+    Works at any resolution `(M, M3)` under `ZfcAtomicSieveBoundsAtGrid M` and
+    `OneSidedOmega23UpperBoundAt M3 K23` whenever `K23 < k23RatCert M M3`. -/
 theorem zfc_binary_goldbach_large_even_of_grid_atomic_sieves_and_omega23
     {M M3 : Nat}
     (hatom : ZfcAtomicSieveBoundsAtGrid M)
@@ -178,9 +182,9 @@ theorem zfc_binary_goldbach_large_even_of_grid_atomic_sieves_and_omega23
   have hpos : 0 < goldbachPrimeCount (2 * N) := by linarith
   exact exists_goldbach_prime_pair_of_card_pos hpos
 
-/-- High-Resolution (`(16, 128)`) Pure-Constant (`1.0581`) Literal `Mathlib` Binary Goldbach Theorem:
-    Certified in the pure Lean 4 kernel with zero `native_decide`; any one-sided `(Omega = 2, 3)`
-    upper bound with `K23 ≤ 10581 / 10000` (`+5.81%` spare margin) suffices unconditionally in ZFC. -/
+/-- High-Resolution (`(16, 128)`) Conditional `K23 ≤ 10581 / 10000` Binary Goldbach Reduction:
+    Certified in the Lean 4 kernel with zero `native_decide` under `ZfcAtomicSieveBoundsAtGrid 16`
+    and the open hypothesis `OneSidedOmega23UpperBoundAt 128 K23`. -/
 theorem zfc_binary_goldbach_large_even_of_K23_le_10581_div_10000
     (hatom : ZfcAtomicSieveBoundsAtGrid 16)
     {K23 : Real}
@@ -195,7 +199,7 @@ theorem zfc_binary_goldbach_large_even_of_K23_le_10581_div_10000
     linarith
   exact zfc_binary_goldbach_large_even_of_grid_atomic_sieves_and_omega23 hatom hK' hub
 
-/-- High-Resolution (`(16, 128)`) Pure-Constant (`1.0410`) Literal `Mathlib` Binary Goldbach Corollary. -/
+/-- High-Resolution (`(16, 128)`) Conditional `K23 ≤ 10410 / 10000` Binary Goldbach Reduction Corollary. -/
 theorem zfc_binary_goldbach_large_even_of_K23_le_10410_div_10000
     (hatom : ZfcAtomicSieveBoundsAtGrid 16)
     {K23 : Real}
@@ -205,7 +209,7 @@ theorem zfc_binary_goldbach_large_even_of_K23_le_10410_div_10000
       ∃ p1 p2 : Nat, Nat.Prime p1 ∧ Nat.Prime p2 ∧ p1 + p2 = 2 * N :=
   zfc_binary_goldbach_large_even_of_K23_le_10581_div_10000 hatom (by linarith) hub
 
-/-! ### `η = 3 / 20` (`Ω ≤ 6`, `> 1.0807`) Top-Level Literal `Mathlib` Binary Goldbach Reductions -/
+/- ### `η = 3 / 20` (`Ω ≤ 6`, `> 1.0807`) Conditional Binary Goldbach Reductions -/
 
 /-- Concrete `⌈(2N)^{3/20}⌉`-rough sifted Goldbach counts at `η = 3 / 20`. -/
 def siftedRoughGoldbachCountEta320 (twoN : Nat) : Real :=
@@ -237,8 +241,9 @@ def OneSidedOmega23UpperBoundEta320 (M3 : Nat) (K23 : Real) : Prop :=
     omega23GoldbachCountEta320 (2 * N) ≤
       (K23 * ((c2Eta320RatUpper + c3Eta320RatUpper M3 : Rat) : Real) + eps) * hlPrimeScale (2 * N)
 
-/-- End-to-End De-Axiomatized ZFC Reduction at `η = 3 / 20` (`Ω ≤ 6`) to Literal `Mathlib`
-    Binary Goldbach (`Nat.Prime`) for any `(M5, M4, M3)` with `K23 < k23Eta320RatCert M5 M4 M3`. -/
+/-- Conditional ZFC Reduction at `η = 3 / 20` (`Ω ≤ 6`) to `Mathlib` Prime-Pair Existence
+    under `ZfcAtomicSieveBoundsAtEta320 M5 M4` and `OneSidedOmega23UpperBoundEta320 M3 K23`
+    for any `(M5, M4, M3)` with `K23 < k23Eta320RatCert M5 M4 M3`. -/
 theorem zfc_binary_goldbach_large_even_of_eta320_atomic_sieves_and_omega23
     {M5 M4 M3 : Nat}
     (hatom : ZfcAtomicSieveBoundsAtEta320 M5 M4)
@@ -301,8 +306,8 @@ theorem zfc_binary_goldbach_large_even_of_eta320_atomic_sieves_and_omega23
   have hcard_pos : 0 < goldbachPrimeCount (2 * N) := by linarith
   exact exists_goldbach_prime_pair_of_card_pos hcard_pos
 
-/-- Pure-Constant (`1.0807`, `+8.07%` spare margin) Literal `Mathlib` Binary Goldbach Theorem
-    at `η = 3 / 20` (zero `native_decide`). -/
+/-- Conditional `K23 ≤ 10807 / 10000` Binary Goldbach Reduction at `η = 3 / 20`
+    under `ZfcAtomicSieveBoundsAtEta320 8 20` and `OneSidedOmega23UpperBoundEta320 64 K23`. -/
 theorem zfc_binary_goldbach_large_even_of_eta320_K23_le_10807_div_10000
     (hatom : ZfcAtomicSieveBoundsAtEta320 8 20)
     {K23 : Real}
@@ -317,8 +322,7 @@ theorem zfc_binary_goldbach_large_even_of_eta320_K23_le_10807_div_10000
     linarith
   exact zfc_binary_goldbach_large_even_of_eta320_atomic_sieves_and_omega23 hatom hK' hub
 
-/-- Pure-Constant (`1.0800`, `+8.00%` spare margin) Literal `Mathlib` Binary Goldbach Corollary
-    at `η = 3 / 20`. -/
+/-- Conditional `K23 ≤ 10800 / 10000` Binary Goldbach Reduction Corollary at `η = 3 / 20`. -/
 theorem zfc_binary_goldbach_large_even_of_eta320_K23_le_10800_div_10000
     (hatom : ZfcAtomicSieveBoundsAtEta320 8 20)
     {K23 : Real}
@@ -328,8 +332,8 @@ theorem zfc_binary_goldbach_large_even_of_eta320_K23_le_10800_div_10000
       ∃ p1 p2 : Nat, Nat.Prime p1 ∧ Nat.Prime p2 ∧ p1 + p2 = 2 * N :=
   zfc_binary_goldbach_large_even_of_eta320_K23_le_10807_div_10000 hatom (by linarith) hub
 
-/-- Higher-Resolution (`(10, 28, 80)`, `19,217` boxes) Pure-Constant (`1.0823`, `+8.23%` spare margin)
-    Literal `Mathlib` Binary Goldbach Theorem at `η = 3 / 20` (zero `native_decide`). -/
+/-- Higher-Resolution (`(10, 28, 80)`, `19,217` boxes) Conditional `K23 ≤ 10823 / 10000`
+    Binary Goldbach Reduction at `η = 3 / 20` (zero `native_decide`). -/
 theorem zfc_binary_goldbach_large_even_of_eta320_K23_le_10823_div_10000
     (hatom : ZfcAtomicSieveBoundsAtEta320 10 28)
     {K23 : Real}

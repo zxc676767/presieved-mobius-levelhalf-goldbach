@@ -1806,7 +1806,7 @@ theorem unconditional_davenport : Paper7Joint.Davenport := by
             mul_le_mul_of_nonneg_left hLB_M13 (by positivity)
         _ = (M : ℝ) := by rw [← Real.rpow_add hM_pos]; norm_num
     have hLB_scale : (M : ℝ) / L_B = scale M (2 * b + 12) := rfl
-    -- Note `scale M b = (log M)^(b + 12) * scale M (2 * b + 12)`? Wait: `B₀ = 2 * b + 12`,
+    -- Since `B₀ = 2 * b + 12`, `scale M b = (log M)^(b + 12) * scale M (2 * b + 12)`,
     -- and inside `sqrt` we have `M^2 / L_B`, whose square root is `M / L_B^(1/2) = M / (log M)^(b + 6)`,
     -- times `(log M)^3 = M / (log M)^(b + 3) ≤ scale M b`.
     have hsqrt_LB : Real.sqrt ((M : ℝ) ^ 2 / L_B) * (Real.log M) ^ 3 ≤ scale M b := by
